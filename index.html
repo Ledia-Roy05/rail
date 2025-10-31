@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Railway Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand"><span class="logo">🚄</span> RailWay</div>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="pages/trains.html">Upcoming Trains</a>
+      <a href="pages/booking.html">Book Tickets</a>
+      <a href="pages/hotels.html">Nearby Guest Houses</a>
+      <a href="pages/food.html">Rail Food</a>
+    </nav>
+    <div class="auth-actions" id="authActions">
+      <a class="btn ghost" href="pages/login.html">Login</a>
+      <a class="btn solid" href="pages/register.html">Register</a>
+    </div>
+  </header>
+
+  <main class="hero">
+    <section class="hero-content">
+      <h1>Plan. Book. Travel.</h1>
+      <p class="subtitle">All your rail needs in one beautiful, fast, and secure portal.</p>
+      <div class="cta">
+        <a class="btn solid lg" href="pages/trains.html">Find Trains</a>
+        <a class="btn ghost lg" href="pages/booking.html">Quick Book</a>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <div class="card feature">
+        <div class="icon">🕒</div>
+        <h3>Live & Upcoming</h3>
+        <p>Browse upcoming trains with timings, classes, and seat availability.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">🎫</div>
+        <h3>Smart Booking</h3>
+        <p>Book tickets in a few taps. Your bookings are saved locally and securely.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">🏨</div>
+        <h3>Stay Nearby</h3>
+        <p>Discover curated guest houses near your destination station.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">🍱</div>
+        <h3>Rail Food</h3>
+        <p>Pre-order meals to your seat from trusted onboard vendors.</p>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="card glass wide">
+        <div class="card-content">
+          <h2>Everything synced locally</h2>
+          <p>Powered by IndexedDB, your data persists on this device without server setup.</p>
+          <div class="mini-stats" id="homeStats">
+            <div class="pill">Users: <span id="statUsers">0</span></div>
+            <div class="pill">Bookings: <span id="statBookings">0</span></div>
+            <div class="pill">Food Orders: <span id="statFood">0</span></div>
+          </div>
+        </div>
+        <img class="card-illustration" src="assets/illustrations/train-gradient.svg" alt="Train Illustration"/>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>© <span id="year"></span> RailWay. All rights reserved.</div>
+    <div id="sessionDisplay"></div>
+  </footer>
+
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

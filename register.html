@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register • RailWay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand"><span class="logo">🚄</span> RailWay</div>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="trains.html">Upcoming Trains</a>
+      <a href="booking.html">Book Tickets</a>
+      <a href="hotels.html">Nearby Guest Houses</a>
+      <a href="food.html">Rail Food</a>
+    </nav>
+  </header>
+
+  <main class="centered">
+    <form class="card form" id="registerForm">
+      <h2>Create your account</h2>
+      <label>Name
+        <input type="text" id="regName" required placeholder="Your full name" />
+      </label>
+      <label>Email
+        <input type="email" id="regEmail" required placeholder="you@example.com" />
+      </label>
+      <label>Password
+        <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters" />
+      </label>
+      <button class="btn solid full" type="submit">Register</button>
+      <p class="muted">Already have an account? <a href="login.html">Login</a></p>
+      <div id="regMsg" class="form-msg" role="status"></div>
+    </form>
+  </main>
+
+  <footer class="app-footer">
+    <div>© <span id="year"></span> RailWay</div>
+  </footer>
+
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const form = document.getElementById('registerForm');
+    const msg = document.getElementById('regMsg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      try {
+        await auth.register({ name, email, password });
+        msg.textContent = 'Account created. You can login now.';
+        msg.classList.remove('error');
+        msg.classList.add('success');
+        setTimeout(() => { window.location.href = 'login.html'; }, 900);
+      } catch (err) {
+        msg.textContent = err.message || 'Registration failed';
+        msg.classList.remove('success');
+        msg.classList.add('error');
+      }
+    });
+  </script>
+</body>
+</html>

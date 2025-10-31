@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Tickets • RailWay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand"><span class="logo">🚄</span> RailWay</div>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="trains.html">Upcoming Trains</a>
+      <a href="booking.html" class="active">Book Tickets</a>
+      <a href="hotels.html">Nearby Guest Houses</a>
+      <a href="food.html">Rail Food</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card form">
+      <h2>Ticket Booking</h2>
+      <div class="two-col">
+        <label>Train
+          <input id="bookTrain" type="text" placeholder="Train No or Name"/>
+        </label>
+        <label>Travel Date
+          <input id="bookDate" type="date"/>
+        </label>
+      </div>
+      <div class="two-col">
+        <label>From Station
+          <input id="bookFrom" type="text" placeholder="NDLS"/>
+        </label>
+        <label>To Station
+          <input id="bookTo" type="text" placeholder="BCT"/>
+        </label>
+      </div>
+      <div class="two-col">
+        <label>Class
+          <select id="bookClass">
+            <option value="SL">Sleeper (SL)</option>
+            <option value="3A">AC 3 Tier (3A)</option>
+            <option value="2A">AC 2 Tier (2A)</option>
+            <option value="1A">First AC (1A)</option>
+          </select>
+        </label>
+        <label>Passengers
+          <input id="bookPax" type="number" min="1" max="6" value="1"/>
+        </label>
+      </div>
+      <button id="bookBtn" class="btn solid">Book</button>
+      <div id="bookMsg" class="form-msg" role="status"></div>
+    </section>
+
+    <section class="card">
+      <h3>Your Bookings</h3>
+      <div id="bookingList" class="grid-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>© <span id="year"></span> RailWay</div>
+  </footer>
+
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/booking.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

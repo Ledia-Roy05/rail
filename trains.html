@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Trains • RailWay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand"><span class="logo">🚄</span> RailWay</div>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="trains.html" class="active">Upcoming Trains</a>
+      <a href="booking.html">Book Tickets</a>
+      <a href="hotels.html">Nearby Guest Houses</a>
+      <a href="food.html">Rail Food</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="toolbar card glass">
+      <input id="fromStation" type="text" placeholder="From Station (e.g., NDLS)" />
+      <input id="toStation" type="text" placeholder="To Station (e.g., BCT)" />
+      <input id="travelDate" type="date" />
+      <button class="btn solid" id="searchTrains">Search</button>
+    </section>
+
+    <section id="trainResults" class="grid-list"></section>
+  </main>
+
+  <footer class="app-footer">
+    <div>© <span id="year"></span> RailWay</div>
+  </footer>
+
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/trains.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
